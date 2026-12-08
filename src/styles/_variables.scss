@@ -1,18 +1,21 @@
 // ─── Color Palette ───────────────────────────────────────
-$primary-dark:    #0D1B2A;   // Deep navy (background)
-$primary-mid:     #1A2E45;   // Cards & surfaces
-$accent:          #4FC3F7;   // Electric blue (highlights)
-$accent-hover:    #81D4FA;   // Lighter blue on hover
+$primary-dark:    #090E1A;   // Deep canvas background
+$primary-mid:     #11192C;   // Elevated card surface
+$primary-elevated:#17223B;   // Higher elevation surface
+$accent:          #38BDF8;   // Electric sky blue (highlights)
+$accent-hover:    #7DD3FC;   // Lighter blue on hover
+$accent-indigo:   #818CF8;   // Secondary gradient accent
 $text-primary:    #F8FAFC;   // Near white
 $text-secondary:  #94A3B8;   // Muted slate
-$text-muted:      #64748B;   // Even more muted
-$success:         #10B981;   // Green
-$border-color:    #1E3A5F;   // Subtle border
+$text-muted:      #64748B;   // Subtle muted slate
+$success:         #10B981;   // Emerald green
+$danger:          #EF4444;   // Red
+$border-color:    #1E2D4A;   // Subtle slate-navy border
 
 // ─── Typography ──────────────────────────────────────────
-$font-display: 'Space Grotesk', sans-serif;
-$font-body:    'Inter', sans-serif;
-$font-mono:    'JetBrains Mono', monospace;
+$font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+$font-body:    'Inter', system-ui, -apple-system, sans-serif;
+$font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
 // ─── Spacing Scale ───────────────────────────────────────
 $spacing-xs:  4px;
@@ -24,11 +27,21 @@ $spacing-2xl: 64px;
 $spacing-3xl: 96px;
 
 // ─── Border Radius ───────────────────────────────────────
-$radius-sm:   4px;
-$radius-md:   8px;
+$radius-sm:   6px;
+$radius-md:   10px;
 $radius-lg:   16px;
 $radius-xl:   24px;
 $radius-full: 9999px;
+
+// ─── Elevation & Transitions ─────────────────────────────
+$shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.28);
+$shadow-md:   0 8px 24px -4px rgba(0, 0, 0, 0.38);
+$shadow-lg:   0 18px 42px -8px rgba(0, 0, 0, 0.48);
+$shadow-glow: 0 0 28px -4px rgba(56, 189, 248, 0.22);
+
+$transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
 
 // ─── Breakpoints ─────────────────────────────────────────
 $bp-sm:  576px;

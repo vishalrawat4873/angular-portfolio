@@ -38,7 +38,7 @@
       </p>
 
       <div class="hero__actions">
-        <a (click)="scrollTo('projects')" class="hero__btn hero__btn--primary" style="cursor:pointer">
+        <a (click)="scrollTo('projects')" (keydown.enter)="scrollTo('projects')" role="button" tabindex="0" class="hero__btn hero__btn--primary">
           <i class="ti ti-folder" aria-hidden="true"></i>
           View projects
         </a>
@@ -138,7 +138,7 @@
           <a href="Vishal_Resume.pdf" target="_blank" download="Vishal_Resume.pdf" class="about__btn about__btn--primary">
             <i class="ti ti-download" aria-hidden="true"></i> Download CV
           </a>
-          <a (click)="scrollTo('contact')" class="about__btn about__btn--secondary" style="cursor:pointer">
+          <a (click)="scrollTo('contact')" (keydown.enter)="scrollTo('contact')" role="button" tabindex="0" class="about__btn about__btn--secondary">
             <i class="ti ti-send" aria-hidden="true"></i> Get in touch
           </a>
         </div>

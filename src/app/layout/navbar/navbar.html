@@ -1,16 +1,23 @@
 <header class="navbar" [class.scrolled]="isScrolled()">
   <div class="navbar__container">
 
-    <a (click)="navigate('home')" class="navbar__brand" style="cursor:pointer" aria-label="Vishal Rawat – Home">
+    <a (click)="navigate('home')"
+       (keydown.enter)="navigate('home')"
+       role="button"
+       tabindex="0"
+       class="navbar__brand"
+       aria-label="Vishal Rawat – Home">
       <span class="navbar__brand-bracket">&lt;</span>Vishal Rawat<span class="navbar__brand-bracket">/&gt;</span>
     </a>
 
     <nav class="navbar__links" aria-label="Primary navigation">
       @for (link of navLinks; track link.sectionId) {
         <a (click)="navigate(link.sectionId)"
+           (keydown.enter)="navigate(link.sectionId)"
+           role="button"
+           tabindex="0"
            class="navbar__link"
            [class.active]="activeSection() === link.sectionId"
-           style="cursor:pointer"
            [attr.aria-current]="activeSection() === link.sectionId ? 'page' : null">
           {{ link.label }}
         </a>
@@ -19,15 +26,19 @@
 
     <a href="Vishal_Resume.pdf"
        target="_blank"
+       rel="noopener noreferrer"
        download="Vishal_Resume.pdf"
        class="navbar__cta"
        aria-label="Download Vishal Rawat's CV (PDF)">
+      <i class="ti ti-download" aria-hidden="true"></i>
       Download CV
     </a>
 
-    <button class="navbar__hamburger"
+    <button type="button"
+            class="navbar__hamburger"
             (click)="toggleMenu()"
             [attr.aria-expanded]="isMenuOpen()"
+            aria-controls="mobile-nav-drawer"
             aria-label="Toggle navigation menu">
       <span class="navbar__hamburger-line" [class.open]="isMenuOpen()"></span>
       <span class="navbar__hamburger-line" [class.open]="isMenuOpen()"></span>
@@ -36,24 +47,33 @@
 
   </div>
 
-  <nav class="navbar__mobile-menu"
+  @if (isMenuOpen()) {
+    <div class="navbar__backdrop" (click)="closeMenu()" aria-hidden="true"></div>
+  }
+
+  <nav id="mobile-nav-drawer"
+       class="navbar__mobile-menu"
        [class.open]="isMenuOpen()"
        [attr.aria-hidden]="!isMenuOpen()"
        aria-label="Mobile navigation menu">
     @for (link of navLinks; track link.sectionId) {
       <a (click)="navigate(link.sectionId)"
+         (keydown.enter)="navigate(link.sectionId)"
+         role="button"
+         tabindex="0"
          class="navbar__mobile-link"
-         [class.active]="activeSection() === link.sectionId"
-         style="cursor:pointer">
+         [class.active]="activeSection() === link.sectionId">
         {{ link.label }}
       </a>
     }
     <a href="Vishal_Resume.pdf"
        target="_blank"
+       rel="noopener noreferrer"
        download="Vishal_Resume.pdf"
        (click)="closeMenu()"
        class="navbar__cta navbar__cta--mobile"
        aria-label="Download Vishal Rawat's CV (PDF)">
+      <i class="ti ti-download" aria-hidden="true"></i>
       Download CV
     </a>
   </nav>

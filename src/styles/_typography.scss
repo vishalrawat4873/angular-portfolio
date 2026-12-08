@@ -1,17 +1,20 @@
 @use 'variables' as *;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 h1, h2, h3, h4, h5, h6 {
   font-family: $font-display;
   font-weight: 600;
-  line-height: 1.2;
-  color: $text-primary;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--text-primary, $text-primary);
 }
 
 body {
   font-family: $font-body;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
 }
 
-code, pre { font-family: $font-mono; }
+code, pre, .font-mono {
+  font-family: $font-mono;
+}

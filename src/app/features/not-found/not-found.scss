@@ -9,14 +9,16 @@
   &__content {
     text-align: center;
     padding: $spacing-3xl $spacing-lg;
+    max-width: 560px;
   }
 
   &__code {
-    font-size: clamp(5rem, 15vw, 9rem);
-    font-weight: 900;
+    font-family: $font-display;
+    font-size: clamp(5rem, 15vw, 8.5rem);
+    font-weight: 800;
     line-height: 1;
     color: transparent;
-    background: linear-gradient(135deg, $accent, rgba($accent, 0.3));
+    background: var(--accent-gradient, linear-gradient(135deg, $accent, $accent-indigo));
     -webkit-background-clip: text;
     background-clip: text;
     margin: 0 0 $spacing-md;
@@ -25,16 +27,16 @@
 
   &__title {
     font-size: clamp(1.5rem, 4vw, 2.2rem);
-    font-weight: 800;
-    color: $text-primary;
+    font-weight: 700;
+    color: var(--text-primary, $text-primary);
     margin: 0 0 $spacing-md;
   }
 
   &__desc {
     font-size: 1rem;
-    color: $text-secondary;
-    max-width: 480px;
-    margin: 0 auto $spacing-2xl;
+    color: var(--text-secondary, $text-secondary);
+    max-width: 460px;
+    margin: 0 auto $spacing-xl;
     line-height: 1.7;
   }
 
@@ -44,19 +46,21 @@
     gap: 8px;
     font-size: 0.9rem;
     font-weight: 600;
-    color: $surface-1;
-    background: $accent;
+    color: $primary-dark;
+    background: var(--accent, $accent);
     border-radius: $radius-md;
-    padding: 12px 28px;
+    padding: 12px 26px;
     text-decoration: none;
-    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 4px 18px rgba($accent, 0.24);
+    transition: background $transition-fast, transform $transition-fast, box-shadow $transition-fast;
 
     &:hover {
-      opacity: 0.9;
+      background: var(--accent-hover, $accent-hover);
+      color: $primary-dark;
       transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba($accent, 0.32);
     }
 
     i { font-size: 1rem; }
   }
 }
-

@@ -3,7 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal';
 import { COMPANY_DATA } from '../../core/data/portfolio.data';
 
-interface Experience {
+interface ExperienceItem {
   role: string;
   company: string;
   companyUrl?: string;
@@ -51,7 +51,7 @@ export class Experience {
   private platformId = inject(PLATFORM_ID);
   readonly companyData = COMPANY_DATA;
 
-  experiences: Experience[] = [
+  experiences: ExperienceItem[] = [
     {
       role: 'Full Stack Developer',
       company: COMPANY_DATA.name,

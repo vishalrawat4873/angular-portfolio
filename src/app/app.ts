@@ -6,7 +6,6 @@ import { ScrollService } from './core/services/scroll';
 import {
   trigger, transition, style, animate, query
 } from '@angular/animations';
-import { CustomCursorDirective } from './shared/directives/custom-cursor'
 
 
 export const routeAnimations = trigger('routeAnimations', [
@@ -22,7 +21,7 @@ export const routeAnimations = trigger('routeAnimations', [
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, Navbar, Footer, CustomCursorDirective],
+  imports: [RouterOutlet, Navbar, Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   animations: [routeAnimations]

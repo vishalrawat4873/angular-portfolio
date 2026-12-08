@@ -1,8 +1,15 @@
-import { ScrollReveal } from './scroll-reveal';
+import { ElementRef } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { ScrollRevealDirective } from './scroll-reveal';
 
-describe('ScrollReveal', () => {
+describe('ScrollRevealDirective', () => {
   it('should create an instance', () => {
-    const directive = new ScrollReveal();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: ElementRef, useValue: new ElementRef(document.createElement('div')) },
+      ],
+    });
+    const directive = TestBed.runInInjectionContext(() => new ScrollRevealDirective());
     expect(directive).toBeTruthy();
   });
 });

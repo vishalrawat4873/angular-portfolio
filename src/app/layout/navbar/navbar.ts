@@ -1,6 +1,6 @@
 import { Component, HostListener, signal, OnInit, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Router, RouterLink, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 
@@ -13,7 +13,7 @@ interface NavLink {
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })
@@ -96,6 +96,13 @@ export class Navbar implements OnInit, OnDestroy {
   onScroll(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.isScrolled.set(window.scrollY > 50);
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.isMenuOpen()) {
+      this.closeMenu();
     }
   }
 

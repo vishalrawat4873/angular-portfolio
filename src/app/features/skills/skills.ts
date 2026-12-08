@@ -110,6 +110,11 @@ export class Skills implements OnInit {
       return;
     }
 
+    if (typeof IntersectionObserver === 'undefined') {
+      this.animatedBars = true;
+      return;
+    }
+
     // Intersection Observer — animate bars when they scroll into view
     const observer = new IntersectionObserver(
       (entries) => {

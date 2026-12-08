@@ -1,17 +1,15 @@
 @use 'variables' as *;
 
 // ══════════════════════════════════════════════════════════════
-//  EXPERIENCE & LIFE JOURNEY  — Modern redesign
+//  EXPERIENCE & LIFE JOURNEY — Shared Styles
 // ══════════════════════════════════════════════════════════════
 
-$ncc-green:      #4A7C59;
-$ncc-light:      #6AAF7B;
-$ncc-glow:       rgba(74, 124, 89, 0.22);
-$ncc-border:     rgba(74, 124, 89, 0.35);
+$ncc-green:  #4A7C59;
+$ncc-light:  #6AAF7B;
+$ncc-glow:   rgba(74, 124, 89, 0.22);
+$ncc-border: rgba(74, 124, 89, 0.35);
 
-// ──────────────────────────────────────────────────────────────
-//  SHARED SECTION HEADER
-// ──────────────────────────────────────────────────────────────
+// ── Section Header ─────────────────────────────────────────────
 .experience {
   &__header {
     text-align: center;
@@ -22,130 +20,153 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: $accent;
-    background: rgba($accent, 0.1);
-    border: 1px solid rgba($accent, 0.2);
+    color: var(--accent, $accent);
+    background: var(--accent-muted, rgba($accent, 0.1));
+    border: 1px solid var(--border-accent, rgba($accent, 0.25));
     border-radius: $radius-full;
     padding: 5px 14px;
     margin-bottom: $spacing-md;
   }
 
   &__title {
-    font-size: clamp(1.9rem, 4vw, 2.8rem);
-    font-weight: 800;
-    color: $text-primary;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 700;
+    color: var(--text-primary, $text-primary);
+    letter-spacing: -0.025em;
     margin-bottom: $spacing-sm;
   }
 
   &__subtitle {
     font-size: 1rem;
-    color: $text-secondary;
+    color: var(--text-secondary, $text-secondary);
     max-width: 560px;
     margin: 0 auto;
     line-height: 1.7;
   }
 
-  // Subsection
-  &__subsection { margin-bottom: 72px; }
+  &__subsection {
+    margin-bottom: 64px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 
   &__sub-label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.7rem;
-    font-weight: 800;
+    gap: 7px;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: $accent;
-    background: rgba($accent, 0.08);
-    border: 1px solid rgba($accent, 0.18);
+    letter-spacing: 0.12em;
+    color: var(--accent, $accent);
+    background: var(--accent-muted, rgba($accent, 0.08));
+    border: 1px solid var(--border-accent, rgba($accent, 0.2));
     border-radius: $radius-full;
     padding: 5px 14px;
     margin-bottom: $spacing-xl;
+
+    i { font-size: 0.95rem; }
   }
 
-  // ── PROFESSIONAL TIMELINE ────────────────────────────────────
+  // ── Professional Timeline ────────────────────────────────────
   &__timeline {
     position: relative;
     display: flex;
     flex-direction: column;
     gap: $spacing-xl;
-    padding-left: 52px;
+    padding-left: 48px;
 
     &::before {
       content: '';
       position: absolute;
-      left: 18px;
-      top: 24px;
-      bottom: 24px;
+      left: 16px;
+      top: 22px;
+      bottom: 22px;
       width: 2px;
       background: linear-gradient(
         to bottom,
-        $accent 0%,
-        rgba($accent, 0.5) 50%,
-        rgba($accent, 0.05) 100%
+        var(--accent, $accent) 0%,
+        rgba($accent, 0.45) 55%,
+        rgba($accent, 0.06) 100%
       );
+      border-radius: 2px;
     }
 
-    @media (max-width: $bp-sm) { padding-left: 36px; }
+    @media (max-width: $bp-sm) {
+      padding-left: 34px;
+
+      &::before { left: 10px; }
+    }
   }
 
   &__timeline-item {
     position: relative;
 
     &--current .experience__timeline-card {
-      border-color: rgba($accent, 0.45);
+      border-color: var(--border-accent, rgba($accent, 0.4));
       box-shadow:
-        0 0 0 1px rgba($accent, 0.12),
-        0 8px 32px rgba($accent, 0.1);
+        0 0 0 1px rgba($accent, 0.1),
+        var(--shadow-glow, 0 8px 32px rgba($accent, 0.1));
     }
   }
 
   &__timeline-dot {
     position: absolute;
-    left: -38px;
+    left: -40px;
     top: 22px;
     width: 18px;
     height: 18px;
     border-radius: $radius-full;
-    background: $primary-dark;
-    border: 2.5px solid $accent;
+    background: var(--bg-canvas, $primary-dark);
+    border: 2.5px solid var(--accent, $accent);
     z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
 
-    @media (max-width: $bp-sm) { left: -24px; width: 14px; height: 14px; }
+    @media (max-width: $bp-sm) {
+      left: -30px;
+      width: 14px;
+      height: 14px;
+    }
   }
 
   &__timeline-dot-pulse {
     position: absolute;
     inset: -6px;
     border-radius: $radius-full;
-    border: 2px solid rgba($accent, 0.4);
+    border: 2px solid rgba($accent, 0.45);
     animation: pulse-dot 2.2s ease-out infinite;
   }
 
   &__timeline-card {
-    background: $primary-mid;
-    border: 1px solid $border-color;
+    background: var(--bg-surface, $primary-mid);
+    border: 1px solid var(--border-subtle, $border-color);
     border-radius: $radius-xl;
     padding: $spacing-xl;
     position: relative;
     overflow: hidden;
-    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    box-shadow: var(--shadow-sm);
+    transition: border-color $transition-base, box-shadow $transition-base, transform $transition-base;
 
     &:hover {
+      border-color: var(--border-accent, rgba($accent, 0.35));
       transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-md);
     }
 
-    @media (max-width: $bp-sm) { padding: $spacing-md; }
+    @media (max-width: $bp-sm) {
+      padding: $spacing-md;
+      border-radius: $radius-lg;
+    }
   }
 
   &__tl-accent {
@@ -154,7 +175,7 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     left: 0;
     width: 3px;
     height: 100%;
-    background: linear-gradient(to bottom, $accent, rgba($accent, 0.2));
+    background: linear-gradient(to bottom, var(--accent, $accent), rgba($accent, 0.18));
     border-radius: 0 2px 2px 0;
   }
 
@@ -170,10 +191,10 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
   &__tl-left { flex: 1; min-width: 0; }
 
   &__timeline-role {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     font-weight: 700;
-    color: $text-primary;
-    letter-spacing: -0.01em;
+    color: var(--text-primary, $text-primary);
+    letter-spacing: -0.015em;
     margin-bottom: 5px;
   }
 
@@ -181,10 +202,10 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.87rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    color: $accent;
-    margin-bottom: 3px;
+    color: var(--accent, $accent);
+    margin-bottom: 4px;
 
     i { font-size: 0.9rem; }
   }
@@ -193,33 +214,25 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    color: $accent;
+    color: var(--accent, $accent);
     font-weight: 600;
     text-decoration: none;
     border-radius: $radius-sm;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    transition: color $transition-fast;
 
     .experience__company-arrow {
       font-size: 0.85em;
-      transition: transform 0.2s ease;
+      transition: transform $transition-fast;
     }
 
     &:hover {
-      color: $accent-hover;
+      color: var(--accent-hover, $accent-hover);
       text-decoration: underline;
       text-underline-offset: 3px;
 
       .experience__company-arrow {
         transform: translate(1px, -1px);
       }
-    }
-
-    &:focus-visible {
-      outline: 2px solid $accent;
-      outline-offset: 2px;
-      color: $accent-hover;
-      text-decoration: underline;
-      text-underline-offset: 3px;
     }
   }
 
@@ -228,7 +241,7 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     align-items: center;
     gap: 5px;
     font-size: 0.78rem;
-    color: $text-muted;
+    color: var(--text-muted, $text-muted);
 
     i { font-size: 0.8rem; }
   }
@@ -247,10 +260,11 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 0.78rem;
-    color: $text-secondary;
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    color: var(--text-secondary, $text-secondary);
     background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
     border-radius: $radius-sm;
     padding: 3px 10px;
     white-space: nowrap;
@@ -260,6 +274,7 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    font-family: $font-mono;
     font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -276,26 +291,25 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     height: 6px;
     border-radius: $radius-full;
     background: $success;
-    animation: blink 1.4s ease-in-out infinite;
+    animation: exp-blink 1.4s ease-in-out infinite;
   }
 
   &__timeline-points {
     list-style: none;
-    padding: 0;
+    padding: $spacing-sm 0 0;
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding-top: $spacing-sm;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
 
     li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.875rem;
-      color: $text-secondary;
-      line-height: 1.6;
+      font-size: 0.88rem;
+      color: var(--text-secondary, $text-secondary);
+      line-height: 1.65;
     }
   }
 
@@ -303,19 +317,17 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     width: 6px;
     height: 6px;
     border-radius: $radius-full;
-    background: $accent;
-    margin-top: 7px;
+    background: var(--accent, $accent);
+    margin-top: 8px;
     flex-shrink: 0;
   }
 }
 
-// ──────────────────────────────────────────────────────────────
-//  NCC LEADERSHIP
-// ──────────────────────────────────────────────────────────────
+// ── NCC Leadership ─────────────────────────────────────────────
 .ncc {
   &__label {
-    background: rgba($ncc-green, 0.1) !important;
-    border-color: rgba($ncc-green, 0.25) !important;
+    background: rgba($ncc-green, 0.12) !important;
+    border-color: rgba($ncc-green, 0.28) !important;
     color: $ncc-light !important;
   }
 
@@ -324,8 +336,8 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     border: 1px solid $ncc-border;
     overflow: hidden;
     position: relative;
-    background: $primary-mid;
-    box-shadow: 0 8px 40px $ncc-glow;
+    background: var(--bg-surface, $primary-mid);
+    box-shadow: 0 10px 40px $ncc-glow;
   }
 
   &__card-bg {
@@ -337,7 +349,6 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     pointer-events: none;
   }
 
-  // Hero banner strip
   &__hero-banner {
     display: flex;
     align-items: center;
@@ -384,69 +395,68 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
 
   &__rank-title {
     font-size: 1.35rem;
-    font-weight: 800;
+    font-weight: 700;
     color: $ncc-light;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     margin-bottom: 3px;
 
-    @media (max-width: $bp-sm) { font-size: 1.1rem; }
+    @media (max-width: $bp-sm) { font-size: 1.15rem; }
   }
 
   &__rank-subtitle {
     font-size: 0.78rem;
-    color: rgba($ncc-light, 0.7);
+    color: rgba($ncc-light, 0.78);
     letter-spacing: 0.01em;
   }
 
   &__stats {
     display: flex;
     align-items: center;
-    gap: 0;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba($ncc-green, 0.25);
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba($ncc-green, 0.28);
     border-radius: $radius-lg;
-    padding: 10px 20px;
+    padding: 10px 18px;
     flex-shrink: 0;
 
-    @media (max-width: $bp-sm) { padding: 8px 14px; }
+    @media (max-width: $bp-sm) { padding: 8px 12px; }
   }
 
   &__stat {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0 16px;
+    padding: 0 14px;
   }
 
   &__stat-val {
-    font-size: 1.3rem;
-    font-weight: 800;
+    font-family: $font-display;
+    font-size: 1.25rem;
+    font-weight: 700;
     color: $ncc-light;
     line-height: 1;
   }
 
   &__stat-lbl {
+    font-family: $font-mono;
     font-size: 0.65rem;
-    color: rgba($ncc-light, 0.6);
+    color: rgba($ncc-light, 0.68);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    margin-top: 2px;
+    margin-top: 3px;
   }
 
   &__stat-divider {
     width: 1px;
-    height: 32px;
+    height: 30px;
     background: rgba($ncc-green, 0.3);
   }
 
-  // Body: info + gallery
   &__body {
     display: grid;
-    grid-template-columns: 1fr 540px;
-    gap: 0;
+    grid-template-columns: 1fr 520px;
 
     @media (max-width: 1140px) {
-      grid-template-columns: 1fr 480px;
+      grid-template-columns: 1fr 460px;
     }
 
     @media (max-width: $bp-lg) {
@@ -477,19 +487,22 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     gap: 8px;
 
     i {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: $ncc-green;
-      opacity: 0.7;
+      opacity: 0.75;
       flex-shrink: 0;
     }
   }
 
   &__desc {
     font-size: 0.9rem;
-    color: $text-secondary;
+    color: var(--text-secondary, $text-secondary);
     line-height: 1.7;
 
-    strong { color: $text-primary; font-weight: 600; }
+    strong {
+      color: var(--text-primary, $text-primary);
+      font-weight: 600;
+    }
   }
 
   &__qualities {
@@ -503,14 +516,14 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 600;
     color: $ncc-light;
     background: rgba($ncc-green, 0.12);
     border: 1px solid rgba($ncc-green, 0.28);
     border-radius: $radius-full;
     padding: 4px 12px;
-    transition: background 0.2s, transform 0.2s;
+    transition: background $transition-fast, transform $transition-fast;
 
     i { font-size: 0.8rem; }
 
@@ -520,10 +533,9 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     }
   }
 
-  // Gallery Wrap & Spacious Frame
   &__gallery-wrap {
     border-left: 1px solid rgba($ncc-green, 0.25);
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.22);
     padding: $spacing-md;
     display: flex;
     align-items: stretch;
@@ -540,13 +552,13 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
 
   &__gallery {
     display: grid;
-    grid-template-columns: 320px 1fr;
+    grid-template-columns: 300px 1fr;
     gap: 12px;
     width: 100%;
-    min-height: 440px;
+    min-height: 420px;
 
     @media (max-width: 1140px) {
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 260px 1fr;
     }
 
     @media (max-width: $bp-lg) {
@@ -555,23 +567,22 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     }
   }
 
-  // Featured Main Photo (Full, uncropped, spacious portrait)
   &__photo--featured {
     position: relative;
     border-radius: $radius-lg;
     overflow: hidden;
-    border: 2px solid rgba($ncc-light, 0.4);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba($ncc-green, 0.15);
+    border: 1.5px solid rgba($ncc-light, 0.4);
+    box-shadow: var(--shadow-md);
     background: #0b1512;
-    min-height: 420px;
+    min-height: 400px;
 
     @media (max-width: $bp-lg) {
-      min-height: 400px;
-      max-height: 520px;
+      min-height: 380px;
+      max-height: 500px;
     }
 
     @media (max-width: $bp-sm) {
-      min-height: 350px;
+      min-height: 320px;
     }
 
     img {
@@ -580,7 +591,7 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
       object-fit: cover;
       object-position: center 8%;
       display: block;
-      transition: transform 0.5s ease;
+      transition: transform 0.45s ease;
     }
 
     &:hover img {
@@ -588,11 +599,10 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     }
   }
 
-  // Side Thumbnails Stack
   &__thumbs {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 
     @media (max-width: $bp-lg) {
       display: grid;
@@ -600,7 +610,6 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     }
 
     @media (max-width: $bp-sm) {
-      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
   }
@@ -610,23 +619,17 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     position: relative;
     border-radius: $radius-md;
     overflow: hidden;
-    border: 2px solid rgba($ncc-green, 0.3);
+    border: 1.5px solid rgba($ncc-green, 0.32);
     background: #0b1512;
     cursor: pointer;
     padding: 0;
-    outline: none;
-    transition: all 0.25s ease;
+    transition: border-color $transition-base, transform $transition-base, box-shadow $transition-base;
     display: block;
     width: 100%;
-    min-height: 120px;
+    min-height: 115px;
 
-    @media (max-width: $bp-lg) {
-      min-height: 110px;
-    }
-
-    @media (max-width: $bp-sm) {
-      min-height: 85px;
-    }
+    @media (max-width: $bp-lg) { min-height: 105px; }
+    @media (max-width: $bp-sm) { min-height: 82px; }
 
     img {
       width: 100%;
@@ -640,32 +643,25 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     &:hover {
       border-color: $ncc-light;
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--shadow-sm);
 
-      img {
-        transform: scale(1.06);
-      }
+      img { transform: scale(1.05); }
     }
 
     &--active {
       border-color: $ncc-light;
-      box-shadow: 0 0 16px rgba($ncc-light, 0.4);
+      box-shadow: 0 0 14px rgba($ncc-light, 0.35);
 
-      img {
-        filter: brightness(1.05);
-      }
+      img { filter: brightness(1.06); }
     }
   }
 }
 
-// ──────────────────────────────────────────────────────────────
-//  EDUCATION
-// ──────────────────────────────────────────────────────────────
+// ── Education ──────────────────────────────────────────────────
 .edu {
   &__timeline {
     display: flex;
     flex-direction: column;
-    gap: 0;
     margin-bottom: $spacing-2xl;
   }
 
@@ -688,78 +684,85 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     width: 44px;
     height: 44px;
     border-radius: $radius-full;
-    background: $primary-mid;
-    border: 2px solid $border-color;
+    background: var(--bg-surface, $primary-mid);
+    border: 2px solid var(--border-default, $border-color);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: $text-muted;
+    color: var(--text-muted, $text-muted);
     font-size: 1rem;
     flex-shrink: 0;
-    transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+    transition: border-color $transition-base, color $transition-base, box-shadow $transition-base;
 
     &--active {
-      border-color: $accent;
-      color: $accent;
-      background: rgba($accent, 0.08);
+      border-color: var(--accent, $accent);
+      color: var(--accent, $accent);
+      background: var(--accent-muted, rgba($accent, 0.1));
       box-shadow: 0 0 16px rgba($accent, 0.2);
     }
 
-    @media (max-width: $bp-sm) { width: 36px; height: 36px; font-size: 0.9rem; }
+    @media (max-width: $bp-sm) {
+      width: 36px;
+      height: 36px;
+      font-size: 0.9rem;
+    }
   }
 
   &__step-line {
     width: 2px;
     flex: 1;
     min-height: 28px;
-    background: linear-gradient(to bottom, rgba($accent, 0.3), rgba($accent, 0.05));
+    background: linear-gradient(to bottom, rgba($accent, 0.35), rgba($accent, 0.05));
     margin: 6px 0;
   }
 
   &__step-card {
-    background: $primary-mid;
-    border: 1px solid $border-color;
+    background: var(--bg-surface, $primary-mid);
+    border: 1px solid var(--border-subtle, $border-color);
     border-radius: $radius-lg;
     padding: $spacing-lg;
     margin-bottom: $spacing-md;
     flex: 1;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    box-shadow: var(--shadow-sm);
+    transition: border-color $transition-base, box-shadow $transition-base;
 
     &--active {
-      border-color: rgba($accent, 0.4);
-      box-shadow: 0 4px 24px rgba($accent, 0.07);
+      border-color: var(--border-accent, rgba($accent, 0.4));
+      box-shadow: 0 4px 24px rgba($accent, 0.08);
     }
 
     @media (max-width: $bp-sm) { padding: $spacing-md; }
   }
 
   &__step-year {
+    font-family: $font-mono;
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: $accent;
+    color: var(--accent, $accent);
     margin-bottom: 6px;
   }
 
   &__step-degree {
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: $text-primary;
+    color: var(--text-primary, $text-primary);
     margin-bottom: 4px;
   }
 
   &__step-institute {
-    font-size: 0.83rem;
-    color: $text-secondary;
-    line-height: 1.4;
-    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary, $text-secondary);
+    line-height: 1.45;
+    margin-bottom: 10px;
   }
 
   &__current-badge {
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    font-family: $font-mono;
     font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -775,19 +778,18 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    font-family: $font-mono;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: $accent;
-    background: rgba($accent, 0.12);
-    border: 1px solid rgba($accent, 0.35);
+    color: var(--accent, $accent);
+    background: var(--accent-muted, rgba($accent, 0.12));
+    border: 1px solid var(--border-accent, rgba($accent, 0.35));
     border-radius: $radius-full;
     padding: 3px 12px;
 
-    i {
-      font-size: 0.85rem;
-    }
+    i { font-size: 0.85rem; }
   }
 
   &__current-dot {
@@ -795,35 +797,39 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     height: 6px;
     border-radius: $radius-full;
     background: $success;
-    animation: blink 1.4s ease-in-out infinite;
+    animation: exp-blink 1.4s ease-in-out infinite;
   }
 
-  // College memories
+  // College Memories
   &__memories {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--bg-surface, $primary-mid);
+    border: 1px solid var(--border-subtle, $border-color);
     border-radius: $radius-xl;
     padding: $spacing-xl;
 
-    @media (max-width: $bp-sm) { padding: $spacing-md; }
+    @media (max-width: $bp-sm) {
+      padding: $spacing-md;
+      border-radius: $radius-lg;
+    }
   }
 
   &__memories-header {
     display: flex;
     align-items: center;
     gap: $spacing-sm;
-    font-size: 0.87rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    color: $text-secondary;
+    color: var(--text-primary, $text-primary);
     margin-bottom: $spacing-lg;
 
-    i { color: $accent; font-size: 1rem; }
+    i { color: var(--accent, $accent); font-size: 1.05rem; }
   }
 
   &__memories-note {
-    font-size: 0.75rem;
-    color: $text-muted;
+    font-size: 0.76rem;
+    color: var(--text-muted, $text-muted);
     font-style: normal;
+    font-weight: 400;
   }
 
   &__memories-grid {
@@ -842,7 +848,7 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
 
   &__memory-placeholder {
     aspect-ratio: 4 / 3;
-    border: 2px dashed rgba($accent, 0.2);
+    border: 2px dashed rgba($accent, 0.22);
     border-radius: $radius-lg;
     background: rgba($accent, 0.03);
     display: flex;
@@ -850,9 +856,8 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     align-items: center;
     justify-content: center;
     gap: 6px;
-    color: $text-muted;
-    transition: border-color 0.3s, background 0.3s;
-    cursor: default;
+    color: var(--text-muted, $text-muted);
+    transition: border-color $transition-base, background $transition-base;
 
     i { font-size: 1.6rem; }
 
@@ -864,7 +869,7 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     }
 
     &:hover {
-      border-color: rgba($accent, 0.35);
+      border-color: rgba($accent, 0.4);
       background: rgba($accent, 0.06);
     }
   }
@@ -875,29 +880,25 @@ $ncc-border:     rgba(74, 124, 89, 0.35);
     object-fit: cover;
     object-position: center 25%;
     border-radius: $radius-lg;
-    border: 1px solid $border-color;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-subtle, $border-color);
+    transition: transform $transition-base, border-color $transition-base, box-shadow $transition-base;
 
     &:hover {
       transform: translateY(-3px);
-      border-color: rgba($accent, 0.45);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      border-color: var(--border-accent, rgba($accent, 0.45));
+      box-shadow: var(--shadow-md);
     }
   }
 
   &__memory-caption {
-    font-size: 0.75rem;
-    color: $text-muted;
+    font-size: 0.76rem;
+    color: var(--text-muted, $text-muted);
     text-align: center;
     font-weight: 500;
   }
 }
 
-// ──────────────────────────────────────────────────────────────
-//  CERTIFICATIONS
-// ──────────────────────────────────────────────────────────────
-$cert-colors: (#4FC3F7, #A78BFA, #34D399);
-
+// ── Certifications ─────────────────────────────────────────────
 .cert {
   &__grid {
     display: grid;
@@ -912,28 +913,28 @@ $cert-colors: (#4FC3F7, #A78BFA, #34D399);
   }
 
   &__card {
-    background: $primary-mid;
-    border: 1px solid $border-color;
+    background: var(--bg-surface, $primary-mid);
+    border: 1px solid var(--border-subtle, $border-color);
     border-radius: $radius-xl;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    box-shadow: var(--shadow-sm);
+    transition: border-color $transition-base, transform $transition-base, box-shadow $transition-base;
     position: relative;
 
     &:hover {
-      border-color: rgba($accent, 0.35);
+      border-color: var(--border-accent, rgba($accent, 0.35));
       transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--shadow-md);
     }
 
-    // Colored top bar per card
-    &:nth-child(1) .cert__top-bar { background: #4FC3F7; }
-    &:nth-child(2) .cert__top-bar { background: #A78BFA; }
+    &:nth-child(1) .cert__top-bar { background: #38BDF8; }
+    &:nth-child(2) .cert__top-bar { background: #818CF8; }
     &:nth-child(3) .cert__top-bar { background: #34D399; }
 
-    &:nth-child(1) .cert__icon-wrap { color: #4FC3F7; background: rgba(79, 195, 247, 0.1); }
-    &:nth-child(2) .cert__icon-wrap { color: #A78BFA; background: rgba(167, 139, 250, 0.1); }
+    &:nth-child(1) .cert__icon-wrap { color: #38BDF8; background: rgba(56, 189, 248, 0.1); }
+    &:nth-child(2) .cert__icon-wrap { color: #818CF8; background: rgba(129, 140, 248, 0.1); }
     &:nth-child(3) .cert__icon-wrap { color: #34D399; background: rgba(52, 211, 153, 0.1); }
   }
 
@@ -943,8 +944,8 @@ $cert-colors: (#4FC3F7, #A78BFA, #34D399);
   }
 
   &__icon-wrap {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     border-radius: $radius-lg;
     display: flex;
     align-items: center;
@@ -952,9 +953,9 @@ $cert-colors: (#4FC3F7, #A78BFA, #34D399);
     font-size: 1.35rem;
     flex-shrink: 0;
     margin: $spacing-lg $spacing-lg $spacing-sm;
-    transition: transform 0.3s;
+    transition: transform $transition-base;
 
-    .cert__card:hover & { transform: scale(1.08) rotate(-3deg); }
+    .cert__card:hover & { transform: scale(1.06) rotate(-3deg); }
   }
 
   &__body {
@@ -966,17 +967,18 @@ $cert-colors: (#4FC3F7, #A78BFA, #34D399);
   }
 
   &__issuer {
+    font-family: $font-mono;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: $text-muted;
+    color: var(--text-muted, $text-muted);
   }
 
   &__title {
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     font-weight: 700;
-    color: $text-primary;
+    color: var(--text-primary, $text-primary);
     line-height: 1.35;
     flex: 1;
   }
@@ -987,7 +989,7 @@ $cert-colors: (#4FC3F7, #A78BFA, #34D399);
     justify-content: space-between;
     margin-top: $spacing-sm;
     padding-top: $spacing-sm;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
     flex-wrap: wrap;
     gap: 6px;
   }
@@ -996,34 +998,34 @@ $cert-colors: (#4FC3F7, #A78BFA, #34D399);
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.73rem;
-    color: $text-muted;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: var(--text-muted, $text-muted);
   }
 
   &__verified {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.7rem;
+    font-family: $font-mono;
+    font-size: 0.68rem;
     font-weight: 600;
     color: $success;
     background: rgba($success, 0.1);
-    border: 1px solid rgba($success, 0.2);
+    border: 1px solid rgba($success, 0.25);
     border-radius: $radius-full;
     padding: 2px 8px;
   }
 }
 
-// ──────────────────────────────────────────────────────────────
-//  ANIMATIONS
-// ──────────────────────────────────────────────────────────────
+// ── Keyframes ──────────────────────────────────────────────────
 @keyframes pulse-dot {
-  0%   { opacity: 0.8; transform: scale(1); }
-  50%  { opacity: 0.3; transform: scale(1.5); }
-  100% { opacity: 0;   transform: scale(2);   }
+  0%   { opacity: 0.85; transform: scale(1); }
+  50%  { opacity: 0.35; transform: scale(1.5); }
+  100% { opacity: 0;    transform: scale(2); }
 }
 
-@keyframes blink {
+@keyframes exp-blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.3; }
 }

@@ -1,0 +1,67 @@
+@use '../../../styles/variables' as *;
+
+.footer {
+  border-top: 1px solid var(--border-subtle, $border-color);
+  background: rgba($primary-dark, 0.65);
+  padding: 24px 0;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+
+    @media (max-width: $bp-sm) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  &__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--text-muted, $text-muted);
+  }
+
+  &__brand {
+    font-family: $font-mono;
+    font-weight: 600;
+    color: var(--text-secondary, $text-secondary);
+  }
+
+  &__sep {
+    opacity: 0.5;
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    a {
+      width: 34px;
+      height: 34px;
+      border-radius: $radius-md;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary, $text-secondary);
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.12));
+      font-size: 1rem;
+      transition: color $transition-fast, border-color $transition-fast, background $transition-fast, transform $transition-fast;
+
+      &:hover {
+        color: var(--accent, $accent);
+        border-color: var(--border-accent, rgba($accent, 0.35));
+        background: var(--accent-muted, rgba($accent, 0.12));
+        transform: translateY(-2px);
+      }
+    }
+  }
+}

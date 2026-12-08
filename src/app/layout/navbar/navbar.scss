@@ -7,15 +7,19 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  height: 64px;
-  background: transparent;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  height: 68px;
+  background: rgba($primary-dark, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  transition: background $transition-base, border-color $transition-base, box-shadow $transition-base;
 
-  // When user scrolls down — add background
   &.scrolled {
-    background: rgba($primary-dark, 0.95);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 $border-color;
+    background: var(--bg-glass-strong, rgba($primary-dark, 0.9));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom-color: var(--border-subtle, rgba(148, 163, 184, 0.14));
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
   }
 
   // ─── Inner container ────────────────────────────────────
@@ -26,7 +30,9 @@
     height: 100%;
     display: flex;
     align-items: center;
-    gap: $spacing-xl;
+    gap: $spacing-lg;
+    position: relative;
+    z-index: 1002;
 
     @media (max-width: $bp-md) {
       padding: 0 $spacing-md;
@@ -37,21 +43,24 @@
   // ─── Brand / Logo ────────────────────────────────────────
   &__brand {
     font-family: $font-mono;
-    font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+    font-size: clamp(1.05rem, 4vw, 1.25rem);
     font-weight: 700;
-    color: $text-primary;
+    color: var(--text-primary, $text-primary);
     text-decoration: none;
-    letter-spacing: -0.02em;
-    cursor: default;
+    letter-spacing: -0.025em;
+    cursor: pointer;
     white-space: nowrap;
+    border-radius: $radius-sm;
+    padding: 4px 6px;
+    margin-left: -6px;
+    transition: color $transition-fast;
 
     &:hover {
-      color: $text-primary;
-      text-decoration: none;
+      color: var(--text-primary, $text-primary);
     }
 
     &-bracket {
-      color: $accent;
+      color: var(--accent, $accent);
     }
   }
 
@@ -59,8 +68,8 @@
   &__links {
     display: flex;
     align-items: center;
-    gap: $spacing-lg;
-    margin-left: auto;   // push links to right
+    gap: 4px;
+    margin-left: auto;
 
     @media (max-width: $bp-md) {
       display: none;
@@ -69,39 +78,41 @@
 
   &__link {
     font-family: $font-body;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 500;
-    color: $text-secondary;
+    color: var(--text-secondary, $text-secondary);
     text-decoration: none;
-    padding: $spacing-xs $spacing-sm;
-    border-radius: $radius-sm;
-    transition: color 0.2s ease;
+    padding: 7px 14px;
+    border-radius: $radius-full;
+    cursor: pointer;
+    transition: color $transition-fast, background $transition-fast;
     position: relative;
 
-    // Underline animation on hover
     &::after {
       content: '';
       position: absolute;
-      bottom: -2px;
-      left: 0;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
       width: 0;
       height: 2px;
-      background: $accent;
+      background: var(--accent, $accent);
       border-radius: $radius-full;
-      transition: width 0.25s ease;
+      transition: width $transition-base;
     }
 
     &:hover {
-      color: $text-primary;
-
-      &::after { width: 100%; }
+      color: var(--text-primary, $text-primary);
+      background: rgba(148, 163, 184, 0.08);
     }
 
-    // Active route styling
     &.active {
-      color: $accent;
+      color: var(--accent, $accent);
+      background: var(--accent-muted, rgba($accent, 0.12));
 
-      &::after { width: 100%; }
+      &::after {
+        width: 18px;
+      }
     }
   }
 
@@ -110,20 +121,27 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.875rem;
+    gap: 6px;
+    font-size: 0.85rem;
     font-weight: 600;
-    color: $accent;
-    border: 1.5px solid $accent;
-    padding: 8px 20px;
+    color: var(--accent, $accent);
+    background: rgba($accent, 0.08);
+    border: 1px solid var(--border-accent, rgba($accent, 0.35));
+    padding: 8px 18px;
     border-radius: $radius-md;
     text-decoration: none;
-    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    transition: background $transition-fast, color $transition-fast, transform $transition-fast, box-shadow $transition-fast;
     white-space: nowrap;
 
+    i {
+      font-size: 0.95rem;
+    }
+
     &:hover {
-      background: $accent;
+      background: var(--accent, $accent);
       color: $primary-dark;
       transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba($accent, 0.25);
     }
 
     &:not(&--mobile) {
@@ -134,11 +152,10 @@
 
     &--mobile {
       display: none;
-      margin-top: $spacing-xs;
+      margin-top: $spacing-sm;
       width: 100%;
-      max-width: 220px;
-      text-align: center;
-      padding: 10px 20px;
+      max-width: 240px;
+      padding: 11px 20px;
 
       @media (max-width: $bp-md) {
         display: inline-flex;
@@ -155,16 +172,17 @@
     gap: 5px;
     width: 40px;
     height: 40px;
-    background: none;
-    border: none;
+    background: transparent;
+    border: 1px solid transparent;
     cursor: pointer;
     margin-left: auto;
     padding: 6px;
-    border-radius: $radius-sm;
-    transition: background 0.2s ease;
+    border-radius: $radius-md;
+    transition: background $transition-fast, border-color $transition-fast;
 
     &:hover {
-      background: rgba($accent, 0.08);
+      background: rgba($accent, 0.1);
+      border-color: var(--border-subtle);
     }
 
     @media (max-width: $bp-md) {
@@ -174,13 +192,12 @@
 
   &__hamburger-line {
     display: block;
-    width: 22px;
+    width: 20px;
     height: 2px;
-    background: $text-primary;
+    background: var(--text-primary, $text-primary);
     border-radius: $radius-full;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition: transform $transition-base, opacity $transition-base;
 
-    // Animate to X when open
     &.open {
       &:nth-child(1) { transform: translateY(7px) rotate(45deg); }
       &:nth-child(2) { opacity: 0; }
@@ -188,59 +205,77 @@
     }
   }
 
-  // ─── Mobile dropdown menu ────────────────────────────────
+  // ─── Mobile Backdrop ─────────────────────────────────────
+  &__backdrop {
+    display: none;
+
+    @media (max-width: $bp-md) {
+      display: block;
+      position: fixed;
+      inset: 68px 0 0 0;
+      background: rgba(5, 8, 16, 0.6);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 999;
+    }
+  }
+
+  // ─── Mobile dropdown drawer ──────────────────────────────
   &__mobile-menu {
     display: none;
     position: absolute;
-    top: 64px;
+    top: 68px;
     left: 0;
     right: 0;
     width: 100%;
+    z-index: 1001;
     flex-direction: column;
     align-items: center;
-    gap: $spacing-xs;
+    gap: 4px;
     padding: 0 $spacing-md;
-    background: rgba($primary-dark, 0.98);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid $border-color;
-    border-bottom: 1px solid $border-color;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    background: rgba($primary-dark, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-default, $border-color);
+    box-shadow: var(--shadow-lg);
     overflow: hidden;
     max-height: 0;
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
-    transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease, visibility 0.35s ease;
+    transform: translateY(-6px);
+    transition: max-height $transition-slow, opacity $transition-base, padding $transition-base, transform $transition-base, visibility $transition-base;
 
     @media (max-width: $bp-md) {
       display: flex;
     }
 
     &.open {
-      max-height: 420px;
+      max-height: 440px;
       opacity: 1;
       pointer-events: auto;
       visibility: visible;
+      transform: translateY(0);
       padding: $spacing-md $spacing-md $spacing-lg;
     }
   }
 
   &__mobile-link {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 500;
-    color: $text-secondary;
+    color: var(--text-secondary, $text-secondary);
     text-decoration: none;
-    padding: 10px $spacing-md;
+    padding: 11px $spacing-md;
     width: 100%;
     text-align: center;
     border-radius: $radius-md;
-    transition: color 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+    transition: color $transition-fast, background $transition-fast;
 
     &:hover,
     &.active {
-      color: $accent;
-      background: rgba($accent, 0.08);
+      color: var(--accent, $accent);
+      background: var(--accent-muted, rgba($accent, 0.1));
     }
   }
 }

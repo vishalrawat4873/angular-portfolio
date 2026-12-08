@@ -1,39 +1,59 @@
 @use 'variables' as *;
 
 .hero {
+  position: relative;
+  overflow: hidden;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding-top: 80px;
+  padding-top: 84px;
+
+  // Subtle ambient radial mesh glow
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 65% 50% at 15% 15%, rgba($accent, 0.1) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 85% 30%, rgba($accent-indigo, 0.08) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
 
   @media (max-width: $bp-sm) {
-    padding-top: 72px;
+    padding-top: 76px;
   }
 
-  // â”€â”€ Content wrapper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Content wrapper ───────────────────────────────────
   &__content {
     width: 100%;
-    max-width: 720px;
-    animation: fadeUp 0.7s ease both;
+    max-width: 760px;
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
 
-  // â”€â”€ Badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Badge ─────────────────────────────────────────────
   &__badge {
     display: inline-flex;
     align-items: center;
     gap: $spacing-sm;
-    background: rgba($accent, 0.08);
-    color: $accent;
-    border: 1px solid rgba($accent, 0.2);
-    font-size: 0.8rem;
+    background: var(--accent-muted);
+    color: var(--accent);
+    border: 1px solid var(--border-accent);
+    font-family: $font-mono;
+    font-size: 0.76rem;
     font-weight: 500;
-    padding: 5px 14px;
+    padding: 6px 14px;
     border-radius: $radius-full;
     margin-bottom: $spacing-lg;
 
     @media (max-width: $bp-sm) {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       padding: 4px 12px;
       margin-bottom: $spacing-md;
     }
@@ -47,28 +67,28 @@
     animation: pulseGlow 2s ease-in-out infinite;
   }
 
-  // â”€â”€ Name + Greeting â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Name + Greeting ───────────────────────────────────
   &__greeting {
     font-size: clamp(0.95rem, 3vw, 1.1rem);
-    color: $text-secondary;
+    color: var(--text-secondary);
     margin-bottom: $spacing-xs;
   }
 
   &__name {
     font-family: $font-display;
-    font-size: clamp(2rem, 7vw, 4rem);
+    font-size: clamp(2.25rem, 7vw, 4.25rem);
     font-weight: 700;
-    color: $text-primary;
-    line-height: 1.1;
+    color: var(--text-primary);
+    line-height: 1.08;
     margin-bottom: $spacing-md;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
 
     @media (max-width: 360px) {
-      font-size: 1.85rem;
+      font-size: 1.9rem;
     }
   }
 
-  // â”€â”€ Typewriter â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Typewriter ────────────────────────────────────────
   &__typewriter {
     display: flex;
     align-items: center;
@@ -84,19 +104,20 @@
 
   &__typewriter-prefix {
     font-size: clamp(1rem, 4vw, 1.25rem);
-    color: $text-secondary;
+    color: var(--text-secondary);
   }
 
   &__typewriter-text {
-    font-size: clamp(1rem, 4vw, 1.25rem);
+    font-family: $font-display;
+    font-size: clamp(1.05rem, 4vw, 1.3rem);
     font-weight: 600;
-    color: $accent;
+    color: var(--accent);
     min-width: 2px;
   }
 
   &__typewriter-cursor {
     font-size: clamp(1rem, 4vw, 1.25rem);
-    color: $accent;
+    color: var(--accent);
     font-weight: 300;
     animation: blink 0.7s step-end infinite;
     line-height: 1;
@@ -104,15 +125,15 @@
 
   // ── Bio ───────────────────────────────────────────────
   &__bio {
-    font-size: clamp(0.92rem, 3vw, 1.05rem);
-    color: $text-secondary;
+    font-size: clamp(0.95rem, 3vw, 1.06rem);
+    color: var(--text-secondary);
     line-height: 1.75;
-    max-width: 580px;
+    max-width: 600px;
     margin-bottom: $spacing-xl;
 
     @media (max-width: $bp-sm) {
       margin-bottom: $spacing-lg;
-      line-height: 1.65;
+      line-height: 1.68;
     }
   }
 
@@ -129,7 +150,7 @@
     color: #ffffff;
     text-decoration: none;
     font-weight: 600;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all $transition-base;
     box-shadow: 0 2px 12px rgba(255, 0, 0, 0.14);
     position: relative;
     white-space: nowrap;
@@ -140,7 +161,7 @@
       border-color: rgba(255, 68, 68, 0.85);
       color: #ffffff;
       transform: translateY(-2px);
-      box-shadow: 0 6px 22px rgba(255, 0, 0, 0.38);
+      box-shadow: 0 6px 22px rgba(255, 0, 0, 0.35);
 
       .hero__yt-pill-arrow {
         transform: translate(2px, -2px);
@@ -148,7 +169,7 @@
       }
 
       .hero__yt-pill-icon {
-        transform: scale(1.1);
+        transform: scale(1.08);
         box-shadow: 0 0 14px rgba(255, 0, 0, 0.85);
       }
     }
@@ -165,18 +186,16 @@
     justify-content: center;
     font-size: 0.8rem;
     box-shadow: 0 0 8px rgba(255, 0, 0, 0.55);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform $transition-base, box-shadow $transition-base;
     animation: ytPulse 2.8s ease-in-out infinite;
     flex-shrink: 0;
 
-    i {
-      line-height: 1;
-    }
+    i { line-height: 1; }
   }
 
   &__yt-pill-text {
     font-family: $font-display;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: 0.01em;
@@ -185,13 +204,13 @@
   &__yt-pill-arrow {
     font-size: 0.85rem;
     color: #f87171;
-    transition: transform 0.25s ease, color 0.25s ease;
+    transition: transform $transition-base, color $transition-base;
   }
 
   // ── CTA Buttons ───────────────────────────────────────
   &__actions {
     display: flex;
-    gap: $spacing-md;
+    gap: 12px;
     flex-wrap: wrap;
     margin-bottom: $spacing-2xl;
 
@@ -206,14 +225,14 @@
     align-items: center;
     justify-content: center;
     gap: $spacing-sm;
-    padding: 10px 22px;
+    padding: 11px 22px;
     border-radius: $radius-md;
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: transform $transition-fast, background $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
     font-family: $font-body;
-    border: none;
+    border: 1px solid transparent;
     cursor: pointer;
     white-space: nowrap;
 
@@ -231,35 +250,40 @@
     }
 
     &--primary {
-      background: $accent;
+      background: var(--accent);
       color: $primary-dark;
+      box-shadow: 0 4px 18px rgba($accent, 0.24);
 
       &:hover {
-        background: $accent-hover;
+        background: var(--accent-hover);
         color: $primary-dark;
         transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba($accent, 0.32);
       }
     }
 
     &--secondary {
-      background: transparent;
-      color: $accent;
-      border: 1.5px solid $accent;
+      background: var(--bg-glass);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+
+      i { color: var(--accent); }
 
       &:hover {
-        background: rgba($accent, 0.08);
+        border-color: var(--border-accent);
+        background: var(--accent-muted);
         transform: translateY(-2px);
       }
     }
 
     &--ghost {
       background: transparent;
-      color: $text-secondary;
-      border: 1.5px solid $border-color;
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
 
       &:hover {
-        border-color: $accent;
-        color: $accent;
+        border-color: var(--border-accent);
+        color: var(--accent);
         transform: translateY(-2px);
       }
     }
@@ -271,27 +295,26 @@
       i {
         color: #ff0000;
         font-size: 1.1rem;
-        transition: transform 0.2s ease;
+        transition: transform $transition-fast;
       }
 
       &:hover {
         border-color: #ff0000;
         background: rgba(255, 0, 0, 0.12);
         color: #ffffff;
-        box-shadow: 0 4px 18px rgba(255, 0, 0, 0.28);
+        box-shadow: 0 4px 18px rgba(255, 0, 0, 0.25);
         transform: translateY(-2px);
 
-        i {
-          transform: scale(1.1);
-        }
+        i { transform: scale(1.1); }
       }
     }
   }
 
   &__btn-yt-badge {
-    background: rgba(255, 0, 0, 0.25);
+    font-family: $font-mono;
+    background: rgba(255, 0, 0, 0.22);
     color: #ff6b6b;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     padding: 1px 7px;
     border-radius: $radius-full;
@@ -323,12 +346,13 @@
   }
 
   &__stat {
-    background: $primary-mid;
-    border: 1px solid $border-color;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     border-radius: $radius-lg;
     padding: $spacing-lg;
     text-align: center;
-    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    box-shadow: var(--shadow-sm);
+    transition: border-color $transition-base, transform $transition-base, box-shadow $transition-base, background $transition-base;
     text-decoration: none;
     color: inherit;
     display: block;
@@ -339,8 +363,9 @@
     }
 
     &:hover {
-      border-color: rgba($accent, 0.4);
+      border-color: var(--border-accent);
       transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
     }
 
     &--link {
@@ -349,18 +374,17 @@
 
     &--youtube {
       position: relative;
-      background: linear-gradient(145deg, $primary-mid 0%, rgba(255, 0, 0, 0.08) 100%);
+      background: linear-gradient(145deg, var(--bg-surface) 0%, rgba(255, 0, 0, 0.08) 100%);
       border-color: rgba(255, 68, 68, 0.32);
-      box-shadow: 0 2px 14px rgba(255, 0, 0, 0.08);
 
       &:hover {
-        background: linear-gradient(145deg, $primary-mid 0%, rgba(255, 0, 0, 0.16) 100%);
+        background: linear-gradient(145deg, var(--bg-surface) 0%, rgba(255, 0, 0, 0.16) 100%);
         border-color: rgba(255, 68, 68, 0.75);
-        box-shadow: 0 8px 28px rgba(255, 0, 0, 0.26);
+        box-shadow: 0 8px 28px rgba(255, 0, 0, 0.24);
         transform: translateY(-4px);
 
         .hero__stat-yt-badge {
-          transform: scale(1.12);
+          transform: scale(1.1);
           box-shadow: 0 0 16px rgba(255, 0, 0, 0.85);
         }
 
@@ -370,7 +394,7 @@
         }
 
         .hero__stat-label {
-          color: $text-primary;
+          color: var(--text-primary);
         }
       }
     }
@@ -387,9 +411,9 @@
   &__stat-value {
     display: block;
     font-family: $font-display;
-    font-size: clamp(1.4rem, 5vw, 2rem);
+    font-size: clamp(1.45rem, 5vw, 2rem);
     font-weight: 700;
-    color: $text-primary;
+    color: var(--text-primary);
     line-height: 1;
     margin-bottom: 6px;
   }
@@ -399,7 +423,7 @@
   }
 
   &__stat-suffix {
-    color: $accent;
+    color: var(--accent);
 
     &--youtube {
       color: #ff4d4d;
@@ -417,35 +441,33 @@
     justify-content: center;
     font-size: 0.95rem;
     box-shadow: 0 0 10px rgba(255, 0, 0, 0.55);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform $transition-base, box-shadow $transition-base;
     animation: ytPulse 3s ease-in-out infinite;
     flex-shrink: 0;
 
-    i {
-      line-height: 1;
-    }
+    i { line-height: 1; }
   }
 
   &__stat-label {
     display: block;
-    font-size: clamp(0.7rem, 2.5vw, 0.75rem);
-    color: $text-muted;
+    font-size: clamp(0.7rem, 2.5vw, 0.76rem);
+    color: var(--text-muted);
     line-height: 1.4;
-    transition: color 0.2s ease;
+    transition: color $transition-fast;
   }
 
   &__stat-link-arrow {
     font-size: 0.8rem;
-    color: $text-muted;
+    color: var(--text-muted);
     margin-left: 4px;
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: transform $transition-fast, color $transition-fast;
     vertical-align: middle;
   }
 
-  // â”€â”€ Divider â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Divider ───────────────────────────────────────────
   &__divider {
     border: none;
-    border-top: 1px solid $border-color;
+    border-top: 1px solid var(--border-subtle);
     margin-bottom: $spacing-xl;
 
     @media (max-width: $bp-sm) {
@@ -453,12 +475,13 @@
     }
   }
 
-  // â”€â”€ Tech stack â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Tech stack ────────────────────────────────────────
   &__tech-label {
-    font-size: 0.75rem;
-    color: $text-muted;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     margin-bottom: $spacing-md;
 
     @media (max-width: $bp-sm) {
@@ -480,23 +503,25 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: $primary-mid;
-    border: 1px solid $border-color;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     border-radius: $radius-md;
     padding: 6px 14px;
-    font-size: 0.825rem;
-    color: $text-secondary;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    transition: border-color $transition-fast, color $transition-fast, transform $transition-fast;
 
     @media (max-width: $bp-sm) {
       padding: 5px 10px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       gap: 5px;
     }
 
     &:hover {
-      border-color: rgba($accent, 0.4);
-      color: $text-primary;
+      border-color: var(--border-accent);
+      color: var(--text-primary);
+      transform: translateY(-1px);
     }
   }
 

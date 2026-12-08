@@ -358,14 +358,18 @@ export class Home implements OnInit, OnDestroy {
       this.runTypewriter();
 
       // Animate skill bars when skills section visible
-      const observer = new IntersectionObserver(
-        entries => { if (entries[0].isIntersecting) this.animatedBars = true; },
-        { threshold: 0.3 }
-      );
-      setTimeout(() => {
-        const el = document.getElementById('skills');
-        if (el) observer.observe(el);
-      }, 500);
+      if (typeof IntersectionObserver !== 'undefined') {
+        const observer = new IntersectionObserver(
+          entries => { if (entries[0].isIntersecting) this.animatedBars = true; },
+          { threshold: 0.3 }
+        );
+        setTimeout(() => {
+          const el = document.getElementById('skills');
+          if (el) observer.observe(el);
+        }, 500);
+      } else {
+        this.animatedBars = true;
+      }
     }
   }
 
