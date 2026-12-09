@@ -1,7 +1,8 @@
 <!-- ─── HERO SECTION ─────────────────────────────── -->
 <section class="hero section" id="home">
   <div class="container">
-    <div class="hero__content" appScrollReveal>
+    <div class="hero__grid">
+      <div class="hero__content" appScrollReveal>
 
       <div class="hero__badge">
         <span class="hero__badge-dot"></span>
@@ -103,6 +104,32 @@
         }
       </div>
 
+      </div>
+
+      <div class="hero__visual" appScrollReveal [revealDelay]="150">
+        <div class="hero__portrait-wrap">
+          <div class="hero__portrait-glow" aria-hidden="true"></div>
+          <div class="hero__portrait-ring" aria-hidden="true"></div>
+          <div class="hero__portrait-frame">
+            <img
+              src="images/hero-profile.jpg"
+              alt="Vishal Rawat — Full Stack Developer"
+              class="hero__portrait-img"
+              width="400"
+              height="400"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <div class="hero__portrait-caption">
+              <div class="hero__portrait-status">
+                <span class="hero__badge-dot"></span>
+                <span>Open to opportunities</span>
+              </div>
+              <span class="hero__portrait-role">Angular · ASP.NET Core</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

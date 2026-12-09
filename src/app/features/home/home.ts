@@ -64,7 +64,12 @@ export class Home implements OnInit, OnDestroy {
   readonly companyData = COMPANY_DATA;
 
   // ── Typewriter ────────────────────────────────────────
-  roles = ['Full Stack Developer', 'Angular Developer', 'ASP.NET Developer', 'YouTube Content Creator'];
+  roles = [
+  'Cloud Certified Developer (CCDF)',
+  'Full Stack Developer',
+  'ASP.NET Developer',
+  
+];
   currentRole = signal('Full Stack Developer');
   currentRoleIndex = 0;
   isDeleting = false;
